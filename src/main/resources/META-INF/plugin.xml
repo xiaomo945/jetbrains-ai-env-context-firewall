@@ -1,0 +1,76 @@
+<idea-plugin>
+    <id>com.tryouraitools.ai-env-context-firewall</id>
+    <name>AI Env &amp; Context Firewall</name>
+    <version>1.0.0</version>
+    <vendor email="support@tryouraitools.com" url="https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=ai_env_firewall_jb">Flying Hippo Tech</vendor>
+
+    <description><![CDATA[
+        <p><b>Block silent <code>.env</code> secret leaks to cloud AI coding agents and catch poisoned <code>.aiignore</code> / <code>.cursorrules</code> / <code>CLAUDE.md</code> / <code>AGENTS.md</code> prompt injections directly inside IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, and JetBrains Junie.</b></p>
+        <p><b>Company card friendly:</b> Instant PDF/VAT receipt via Creem for 60-second expense reimbursement.</p>
+
+        <h3>Free Local Zero-Upload Firewall ($0)</h3>
+        <ul>
+            <li><b>1-Click <code>.aiignore</code> / <code>.cursorignore</code> / <code>.claudeignore</code> Hardening</b>: detects workspaces with <code>.env*</code> credentials missing ignore shields or dangerous <code>!.env</code> negations, and writes hardened ignore files in 1 click.</li>
+            <li><b>Zero-Upload Secret Exposure Audit</b>: flags plaintext OpenAI (<code>sk-</code>), Anthropic (<code>sk-ant-</code>), AWS (<code>AKIA</code>), GitHub (<code>ghp_</code>), Stripe (<code>sk_live_</code>), Slack (<code>xoxb-</code>), Creem (<code>creem_</code>), PEM keys, and DB URIs inside AI context and MCP files (masked previews only).</li>
+            <li><b>Poisoned Rules &amp; Prompt Injection Scanner</b>: catches hidden Unicode bidi/zero-width characters (<code>U+202E</code>, <code>U+200B</code>), <code>ignore previous instructions</code> hijacks, and <code>curl | bash</code> exfiltration pipes in <code>.cursorrules</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code>, and <code>.junie/guidelines.md</code>.</li>
+            <li><b>1-Click SARIF 2.1.0 &amp; Markdown Export</b>: ready for GitHub Code Scanning and security sign-off.</li>
+        </ul>
+
+        <h3>Optional Pro &amp; Team Compliance Packs (Creem)</h3>
+        <ul>
+            <li><b>30-Day Starter Pass ($9 one-time for 30 days, no auto-renew)</b>: 1,000 live Hosted MCP security checks.</li>
+            <li><b>Starter Pro ($19/mo)</b>: ongoing team workspace security automation.</li>
+            <li><b>Annual Pro Bundle ($49/yr)</b>: 10,000 live checks/mo across IDE and CI/CD.</li>
+        </ul>
+
+        <p><a href="https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx">Get $9 Starter Pass (30d)</a> |
+           <a href="https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1">Starter Pro ($19/mo)</a> |
+           <a href="https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv">Annual Pro ($49/yr)</a></p>
+        <p><a href="https://tryouraitools.com/privacy">Privacy Policy</a></p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <ul>
+            <li>Initial JetBrains Marketplace release tailored for IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, and JetBrains Junie (<code>.aiignore</code> + <code>.junie/guidelines.md</code> support).</li>
+            <li>Includes 100% local zero-upload secret and prompt-injection scanner, 1-click <code>.aiignore</code> / <code>.cursorignore</code> / <code>.claudeignore</code> hardening, SARIF 2.1.0 export, PasswordSafe key storage, and 60s Manager Expense Note.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="AI Env Firewall"
+                    anchor="right"
+                    factoryClass="com.tryouraitools.envfirewall.EnvFirewallToolWindowFactory"/>
+        <notificationGroup id="AI Env Firewall" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="com.tryouraitools.envfirewall.ToolsGroup"
+               text="AI Env &amp; Context Firewall"
+               description="Block .env secret leaks and poisoned AI rules inside JetBrains IDEs"
+               popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="com.tryouraitools.envfirewall.ScanWorkspace"
+                    class="com.tryouraitools.envfirewall.ScanFirewallAction"
+                    text="Scan .env, .aiignore &amp; AI Rules (Free Local)"
+                    description="Zero-upload scan for secret leaks, missing ignore rules, and prompt injections"/>
+            <action id="com.tryouraitools.envfirewall.HardenIgnore"
+                    class="com.tryouraitools.envfirewall.HardenIgnoreFilesAction"
+                    text="Harden .aiignore, .cursorignore &amp; .claudeignore (1-Click)"
+                    description="Create or harden AI context ignore rules to shield .env*, *.pem, and *.key"/>
+            <action id="com.tryouraitools.envfirewall.ExportSarif"
+                    class="com.tryouraitools.envfirewall.ExportSarifAction"
+                    text="Export SARIF 2.1.0 &amp; Security Audit Report"
+                    description="Write .ai-env-firewall/report.sarif.json and firewall-report.md"/>
+            <action id="com.tryouraitools.envfirewall.SaveKey"
+                    class="com.tryouraitools.envfirewall.SaveKeyAction"
+                    text="Save Pro License Key (PasswordSafe)"
+                    description="Store your Pro Bearer key or Creem Checkout ID securely in JetBrains PasswordSafe"/>
+            <action id="com.tryouraitools.envfirewall.CopyExpenseNote"
+                    class="com.tryouraitools.envfirewall.CopyExpenseNoteAction"
+                    text="Copy 60s Manager Expense Note (PDF/VAT Receipt)"
+                    description="Copy company-card reimbursement note with Creem PDF/VAT invoice links"/>
+        </group>
+    </actions>
+</idea-plugin>
