@@ -30,11 +30,11 @@ public final class CopyExpenseNoteAction extends AnAction implements DumbAware {
                 project,
                 "60s Manager Expense Note copied to clipboard (instant Creem PDF/VAT receipt included).",
                 "Expense Note Copied",
-                new String[]{"Get $9 Starter Pass", "Get $49/yr Annual Pro", "Close"},
+                new String[]{"Get $9 Solo Pass", "Get $49 Team Pass (90d)", "Close"},
                 0,
                 Messages.getInformationIcon()
         );
         if (choice == 0) BrowserUtil.browse(EnvContextFirewall.PASS_9_URL);
-        else if (choice == 1) BrowserUtil.browse(EnvContextFirewall.ANNUAL_49_URL);
+        else if (choice == 1) BrowserUtil.browse(EnvContextFirewall.TEAM_PASS_49_URL);
     }
 }

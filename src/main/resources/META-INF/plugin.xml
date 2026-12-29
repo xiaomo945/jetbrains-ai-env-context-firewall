@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.tryouraitools.ai-env-context-firewall</id>
     <name>AI Env &amp; Context Firewall</name>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <vendor email="support@tryouraitools.com" url="https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=ai_env_firewall_jb">Flying Hippo Tech</vendor>
 
     <description><![CDATA[
@@ -19,18 +19,18 @@
         <h3>Optional Pro &amp; Team Compliance Packs (Creem)</h3>
         <ul>
             <li><b>30-Day Starter Pass ($9 one-time for 30 days, no auto-renew)</b>: 1,000 live Hosted MCP security checks.</li>
-            <li><b>Starter Pro ($19/mo)</b>: ongoing team workspace security automation.</li>
-            <li><b>Annual Pro Bundle ($49/yr)</b>: 10,000 live checks/mo across IDE and CI/CD.</li>
+            <li><b>90-Day Team Pass ($49 one-time, zero auto-renew)</b>: up to 5 devs, 15,000 live checks across 5 gateways.</li>
+            <li><b>Key Claim &amp; mcp.json</b>: activate via <a href="https://secops-api.tryouraitools.com/claim">secops-api.tryouraitools.com/claim</a>.</li>
         </ul>
 
-        <p><a href="https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx">Get $9 Starter Pass (30d)</a> |
-           <a href="https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1">Starter Pro ($19/mo)</a> |
-           <a href="https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv">Annual Pro ($49/yr)</a></p>
+        <p><a href="https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx">Get $9 Solo Pass (30d)</a> |
+           <a href="https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce">Get $49 Team Pass (90d, 5 devs)</a></p>
         <p><a href="https://tryouraitools.com/privacy">Privacy Policy</a></p>
     ]]></description>
 
     <change-notes><![CDATA[
         <ul>
+            <li><b>v1.0.1</b>: Aligned pricing metadata to $9 one-time 30d Solo Pass and $49 one-time 90d Team Pass (up to 5 devs, 15,000 calls, zero auto-renew, shared across 5 gateways); removed superseded recurring listings.</li>
             <li>Initial JetBrains Marketplace release tailored for IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, and JetBrains Junie (<code>.aiignore</code> + <code>.junie/guidelines.md</code> support).</li>
             <li>Includes 100% local zero-upload secret and prompt-injection scanner, 1-click <code>.aiignore</code> / <code>.cursorignore</code> / <code>.claudeignore</code> hardening, SARIF 2.1.0 export, PasswordSafe key storage, and 60s Manager Expense Note.</li>
         </ul>
