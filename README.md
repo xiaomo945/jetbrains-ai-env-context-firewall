@@ -13,3 +13,8 @@ Protect **IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, and JetBrains Junie**
 ```bash
 gradle test buildPlugin verifyPlugin
 ```
+
+## Companion IDE Editions
+
+- **VS Code Marketplace**: [Install flyinghippo.ai-env-context-firewall](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-env-context-firewall)
+- **Open VSX (Cursor / Windsurf / VSCodium)**: [Install flyinghippo.ai-env-context-firewall](https://open-vsx.org/extension/flyinghippo/ai-env-context-firewall)
